@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 95.7%;
+    --foreground: 210 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 30% 15%;
+
+    /* Primary colors - Deep Navy Blue */
+    --primary-dark: 210 70% 18%;
+    --primary-blue: 210 60% 25%;
+    --primary-teal: 195 58% 27%;
+    --offwhite: 0 0% 95.7%;
+
+    --primary: 210 70% 18%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 210 70% 18%;
+
+    --muted: 210 30% 93%;
+    --muted-foreground: 210 15% 45%;
+
+    --accent: 195 58% 27%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 210 25% 88%;
+    --input: 210 25% 90%;
+    --ring: 195 58% 27%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 70% 18%), hsl(210 60% 25%));
+    --gradient-secondary: linear-gradient(135deg, hsl(210 60% 25%), hsl(195 58% 27%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 30% 97%));
+  }
+
+  .dark {
+    --background: 210 70% 18%;
+    --foreground: 0 0% 98%;
+
+    --card: 210 60% 20%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 210 60% 20%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 210 70% 18%;
+
+    --secondary: 210 50% 25%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 210 50% 25%;
+    --muted-foreground: 210 20% 70%;
+
+    --accent: 195 58% 27%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 210 50% 30%;
+    --input: 210 50% 30%;
+    --ring: 195 58% 27%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Stack Sans Headline", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+  }
+}
+
+@layer utilities {
+  .parallax-card {
+    transform-style: preserve-3d;
+  }
+
+  .parallax-text-container {
+    transform-style: preserve-3d;
+  }
+
+  .parallax-text-label {
+    display: inline-block;
+    transform: translateZ(150px);
+    transition: transform 0.2s ease-out;
+    will-change: transform;
+  }
+
+  .parallax-text-did {
+    display: inline-block;
+    transform: translateZ(250px);
+    transition: transform 0.2s ease-out;
+    will-change: transform;
+  }
+
+  /* Enhanced parallax effect on hover/tilt */
+  .parallax-card:hover .parallax-text-label,
+  .parallax-card:active .parallax-text-label {
+    transform: translateZ(180px) scale(1.1);
+  }
+
+  .parallax-card:hover .parallax-text-did,
+  .parallax-card:active .parallax-text-did {
+    transform: translateZ(300px) scale(1.2);
+  }
+}
